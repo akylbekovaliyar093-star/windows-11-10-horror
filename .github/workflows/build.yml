@@ -1,0 +1,23 @@
+name: Build Windows 10.5
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Publish self-contained EXE
+        run: dotnet publish src/Windows105Horror/Windows105Horror.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o publish
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Windows10.5-Horror-Win-x64
+          path: publish/
+          if-no-files-found: error
