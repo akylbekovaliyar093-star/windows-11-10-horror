@@ -18,10 +18,33 @@
             <TextBlock Text="Windows 10.5" Foreground="White" FontSize="30" FontWeight="Light" Canvas.Left="12" Canvas.Top="8"/>
             <TextBlock Text="this is dont trojan or virus this is horror" Foreground="White" FontSize="17" Canvas.Left="14" Canvas.Top="58"/>
             <StackPanel x:Name="ShortcutPanel" Canvas.Left="18" Canvas.Top="130" Width="230">
-                <TextBlock Text="▣  This PC" Foreground="White" FontSize="17" Margin="0,0,0,22"/>
-                <TextBlock Text="▤  Recycle Bin" Foreground="White" FontSize="17" Margin="0,0,0,22"/>
-                <TextBlock Text="▧  Documents" Foreground="White" FontSize="17"/>
+                <Button Content="🖥  This PC" Click="OpenThisPc_Click" HorizontalContentAlignment="Left" Padding="8" Margin="0,0,0,8" Background="#55333333" Foreground="White" BorderThickness="0" FontSize="16"/>
+                <Button Content="🗑  Recycle Bin" Click="OpenRecycleBin_Click" HorizontalContentAlignment="Left" Padding="8" Margin="0,0,0,8" Background="#55333333" Foreground="White" BorderThickness="0" FontSize="16"/>
+                <Button Content="📁  Documents" Click="OpenDocuments_Click" HorizontalContentAlignment="Left" Padding="8" Background="#55333333" Foreground="White" BorderThickness="0" FontSize="16"/>
             </StackPanel>
+            <Border x:Name="StartMenu" Visibility="Collapsed" Width="330" Height="390" Background="#F0202020" BorderBrush="#777777" BorderThickness="1" CornerRadius="5" Padding="18" Canvas.Left="0" Canvas.Top="195">
+                <StackPanel>
+                    <TextBlock Text="Start" Foreground="White" FontSize="24" Margin="0,0,0,18"/>
+                    <Button Content="🖥  This PC" Click="OpenThisPc_Click" HorizontalContentAlignment="Left" Margin="0,4" Padding="10"/>
+                    <Button Content="🗑  Recycle Bin" Click="OpenRecycleBin_Click" HorizontalContentAlignment="Left" Margin="0,4" Padding="10"/>
+                    <Button Content="📁  Documents" Click="OpenDocuments_Click" HorizontalContentAlignment="Left" Margin="0,4" Padding="10"/>
+                    <TextBlock Text="Windows 10.5  •  Horror Preview" Foreground="#BBBBBB" Margin="0,24,0,0"/>
+                </StackPanel>
+            </Border>
+            <Border x:Name="FakeExplorerWindow" Visibility="Collapsed" Width="570" Height="390" Background="#F2F2F2" BorderBrush="#777777" BorderThickness="1" CornerRadius="5" Canvas.Left="350" Canvas.Top="105">
+                <DockPanel>
+                    <Grid DockPanel.Dock="Top" Background="#252525" Height="42">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="42"/></Grid.ColumnDefinitions>
+                        <TextBlock x:Name="FakeExplorerTitle" Text="This PC" Foreground="White" VerticalAlignment="Center" Margin="14,0" FontSize="15"/>
+                        <Button Grid.Column="1" Content="✕" Click="CloseFakeWindow_Click" Background="#252525" Foreground="White" BorderThickness="0" FontSize="16"/>
+                    </Grid>
+                    <StackPanel Margin="22">
+                        <TextBlock Text="Quick access" Foreground="#333333" FontSize="13" Margin="0,0,0,14"/>
+                        <TextBlock x:Name="FakeExplorerBody" Text="Folders and drives appear here." Foreground="#222222" FontSize="17" TextWrapping="Wrap"/>
+                        <TextBlock Text="This is a simulated window. No real files are opened or changed." Foreground="#777777" FontSize="12" Margin="0,28,0,0" TextWrapping="Wrap"/>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
             <Border x:Name="ReadmeCard" Visibility="Collapsed" Background="#F4F4F4" Padding="28" Width="440" CornerRadius="5" Canvas.Left="360" Canvas.Top="150">
                 <StackPanel>
                     <TextBlock Text="README.txt" FontSize="20" FontWeight="SemiBold" Foreground="#222"/>
@@ -50,7 +73,7 @@
         </Canvas>
         <Grid x:Name="Taskbar" Grid.Row="1" Background="#D91B1B1B">
             <Grid.ColumnDefinitions><ColumnDefinition Width="150"/><ColumnDefinition Width="360"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-            <Button x:Name="StartButton" Content="⊞  Start" Background="Transparent" Foreground="White" BorderThickness="0" FontSize="17"/>
+            <Button x:Name="StartButton" Content="⊞  Start" Click="StartButton_Click" Background="Transparent" Foreground="White" BorderThickness="0" FontSize="17"/>
             <Border Grid.Column="1" Background="#33FFFFFF" Margin="0,7,0,7" CornerRadius="2"><TextBlock x:Name="SearchLabel" Text="Type here to search" Foreground="#EEEEEE" VerticalAlignment="Center" Margin="12,0"/></Border>
             <TextBlock Grid.Column="2" Text="Windows 10.5  |  Horror Preview" Foreground="White" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,22,0"/>
         </Grid>
