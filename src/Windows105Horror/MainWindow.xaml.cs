@@ -34,7 +34,19 @@ public partial class MainWindow : Window
         await Task.Delay(TimeSpan.FromSeconds(Random.Shared.Next(10, 71)));
         TurnTheDesktopCorrupt();
 
-        await Task.Delay(TimeSpan.FromSeconds(30));
+        await Task.Delay(TimeSpan.FromSeconds(6));
+        FakeNotificationTitle.Text = "Security warning";
+        FakeNotificationBody.Text = "An unknown process is changing desktop settings.";
+        FakeNotification.Visibility = Visibility.Visible;
+        await Task.Delay(TimeSpan.FromSeconds(5));
+        FakeNotification.Visibility = Visibility.Collapsed;
+
+        await Task.Delay(TimeSpan.FromSeconds(7));
+        ShowFakeWindow("Task Manager", "Apps (1)\\nWindows 10.5 Desktop\\n\\nBackground processes (1)\\nWIN105_CORE.exe     UNKNOWN     98% CPU\\n\\nThis is a fictional process shown only in this simulation.");
+        await Task.Delay(TimeSpan.FromSeconds(8));
+        FakeExplorerWindow.Visibility = Visibility.Collapsed;
+
+        await Task.Delay(TimeSpan.FromSeconds(4));
         ShortcutPanel.Visibility = Visibility.Collapsed;
         FoodCorruptionPanel.Visibility = Visibility.Visible;
 
@@ -108,6 +120,16 @@ public partial class MainWindow : Window
     private void OpenDocuments_Click(object sender, RoutedEventArgs e)
     {
         ShowFakeWindow("Documents", "📄  README.txt\\n📄  welcome.txt\\n📁  My files");
+    }
+
+    private void OpenTaskManager_Click(object sender, RoutedEventArgs e)
+    {
+        ShowFakeWindow("Task Manager", "Apps (1)\\nWindows 10.5 Desktop\\n\\nBackground processes (1)\\nWIN105_CORE.exe     UNKNOWN     98% CPU\\n\\nFictional process — no real processes are inspected.");
+    }
+
+    private void OpenSettings_Click(object sender, RoutedEventArgs e)
+    {
+        ShowFakeWindow("Settings", "System\\nDisplay\\nPersonalization\\nPrivacy\\n\\nThese are simulated settings. Windows settings are not changed.");
     }
 
     private void ShowFakeWindow(string title, string body)
