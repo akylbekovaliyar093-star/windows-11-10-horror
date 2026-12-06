@@ -88,6 +88,41 @@ public partial class MainWindow : Window
         StatusText.Foreground = new SolidColorBrush(Color.FromRgb(255, 110, 110));
     }
 
+
+    private void StartButton_Click(object sender, RoutedEventArgs e)
+    {
+        StartMenu.Visibility = StartMenu.Visibility == Visibility.Visible
+            ? Visibility.Collapsed : Visibility.Visible;
+    }
+
+    private void OpenThisPc_Click(object sender, RoutedEventArgs e)
+    {
+        ShowFakeWindow("This PC", "📁  Desktop\\n📁  Documents\\n📁  Downloads\\n💽  Local Disk (C:)\\n💽  Local Disk (D:)");
+    }
+
+    private void OpenRecycleBin_Click(object sender, RoutedEventArgs e)
+    {
+        ShowFakeWindow("Recycle Bin", "The Recycle Bin is empty.");
+    }
+
+    private void OpenDocuments_Click(object sender, RoutedEventArgs e)
+    {
+        ShowFakeWindow("Documents", "📄  README.txt\\n📄  welcome.txt\\n📁  My files");
+    }
+
+    private void ShowFakeWindow(string title, string body)
+    {
+        FakeExplorerTitle.Text = title;
+        FakeExplorerBody.Text = body.Replace("\\n", Environment.NewLine);
+        FakeExplorerWindow.Visibility = Visibility.Visible;
+        StartMenu.Visibility = Visibility.Collapsed;
+    }
+
+    private void CloseFakeWindow_Click(object sender, RoutedEventArgs e)
+    {
+        FakeExplorerWindow.Visibility = Visibility.Collapsed;
+    }
+
     private void Window_KeyDown(object sender, KeyEventArgs e)
     {
         if (e.Key == Key.Escape)
