@@ -42,7 +42,9 @@
                     </Grid>
                     <StackPanel Margin="22">
                         <TextBlock Text="Quick access" Foreground="#333333" FontSize="13" Margin="0,0,0,14"/>
-                        <TextBlock x:Name="FakeExplorerBody" Text="Folders and drives appear here." Foreground="#222222" FontSize="17" TextWrapping="Wrap"/>
+                        <Button x:Name="FakeBackButton" Content="← Back" Click="FakeBackButton_Click" HorizontalAlignment="Left" Margin="0,0,0,10" Padding="8,4" Visibility="Collapsed"/>
+                        <TextBlock x:Name="FakeExplorerPath" Text="This PC" Foreground="#666666" FontSize="12" Margin="0,0,0,8"/>
+                        <StackPanel x:Name="FakeExplorerContents"/>
                         <TextBlock Text="This is a simulated window. No real files are opened or changed." Foreground="#777777" FontSize="12" Margin="0,28,0,0" TextWrapping="Wrap"/>
                     </StackPanel>
                 </DockPanel>
