@@ -5,12 +5,8 @@
         WindowStyle="None" WindowState="Maximized" ResizeMode="NoResize"
         Background="#0877B9" KeyDown="Window_KeyDown">
     <Grid x:Name="Desktop">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="*"/>
-            <RowDefinition Height="48"/>
-        </Grid.RowDefinitions>
-
-        <Grid x:Name="Wallpaper" Grid.Row="0" Background="#0877B9">
+        <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="48"/></Grid.RowDefinitions>
+        <Grid x:Name="Wallpaper" Grid.Row="0">
             <Grid.Background>
                 <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
                     <GradientStop Color="#0877B9" Offset="0"/>
@@ -18,101 +14,46 @@
                 </LinearGradientBrush>
             </Grid.Background>
         </Grid>
-
         <Canvas x:Name="DesktopCanvas" Grid.Row="0" Margin="24">
-            <TextBlock Text="Windows 10.5" Foreground="White" FontSize="30"
-                       FontWeight="Light" Canvas.Left="12" Canvas.Top="8"/>
-            <TextBlock Text="this is dont trojan or virus this is horror"
-                       Foreground="White" FontSize="17" Canvas.Left="14" Canvas.Top="58"/>
-
+            <TextBlock Text="Windows 10.5" Foreground="White" FontSize="30" FontWeight="Light" Canvas.Left="12" Canvas.Top="8"/>
+            <TextBlock Text="this is dont trojan or virus this is horror" Foreground="White" FontSize="17" Canvas.Left="14" Canvas.Top="58"/>
             <StackPanel x:Name="ShortcutPanel" Canvas.Left="18" Canvas.Top="130" Width="230">
                 <TextBlock Text="▣  This PC" Foreground="White" FontSize="17" Margin="0,0,0,22"/>
                 <TextBlock Text="▤  Recycle Bin" Foreground="White" FontSize="17" Margin="0,0,0,22"/>
                 <TextBlock Text="▧  Documents" Foreground="White" FontSize="17"/>
             </StackPanel>
-
-            <Border x:Name="ReadmeCard" Visibility="Collapsed" Background="#F4F4F4"
-                    Padding="28" Width="440" CornerRadius="5"
-                    Canvas.Left="360" Canvas.Top="150">
+            <Border x:Name="ReadmeCard" Visibility="Collapsed" Background="#F4F4F4" Padding="28" Width="440" CornerRadius="5" Canvas.Left="360" Canvas.Top="150">
                 <StackPanel>
                     <TextBlock Text="README.txt" FontSize="20" FontWeight="SemiBold" Foreground="#222"/>
-                    <TextBlock Text="In 10 seconds, you're finished." TextWrapping="Wrap"
-                               FontSize="19" Foreground="#222" Margin="0,24,0,0"/>
-                    <TextBlock Text="Do not close this window." FontSize="13"
-                               Foreground="#777" Margin="0,18,0,0"/>
+                    <TextBlock Text="In 10 seconds, you're finished." TextWrapping="Wrap" FontSize="19" Foreground="#222" Margin="0,24,0,0"/>
+                    <TextBlock Text="Do not close this window." FontSize="13" Foreground="#777" Margin="0,18,0,0"/>
                 </StackPanel>
             </Border>
-
-            <StackPanel x:Name="FoodCorruptionPanel" Visibility="Collapsed"
-                        Canvas.Left="18" Canvas.Top="130" Width="330">
+            <StackPanel x:Name="FoodCorruptionPanel" Visibility="Collapsed" Canvas.Left="18" Canvas.Top="130" Width="330">
                 <Border Background="#B5000000" CornerRadius="7" Padding="12" Margin="0,0,0,10">
-                    <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="🍎" FontSize="34" Margin="0,0,14,0"/>
-                        <StackPanel><TextBlock Text="apple.exe" Foreground="White" FontSize="16"/>
-                            <TextBlock Text="FILE CORRUPTED" Foreground="#FF7777" FontSize="11"/></StackPanel>
-                    </StackPanel>
+                    <StackPanel Orientation="Horizontal"><TextBlock Text="🍎" FontSize="34" Margin="0,0,14,0"/><StackPanel><TextBlock Text="apple.exe" Foreground="White" FontSize="16"/><TextBlock Text="FILE CORRUPTED" Foreground="#FF7777" FontSize="11"/></StackPanel></StackPanel>
                 </Border>
                 <Border Background="#B5000000" CornerRadius="7" Padding="12" Margin="0,0,0,10">
-                    <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="🍌" FontSize="34" Margin="0,0,14,0"/>
-                        <StackPanel><TextBlock Text="banana.dll" Foreground="White" FontSize="16"/>
-                            <TextBlock Text="UNTRUSTED CONTENT" Foreground="#FF7777" FontSize="11"/></StackPanel>
-                    </StackPanel>
+                    <StackPanel Orientation="Horizontal"><TextBlock Text="🍌" FontSize="34" Margin="0,0,14,0"/><StackPanel><TextBlock Text="banana.dll" Foreground="White" FontSize="16"/><TextBlock Text="UNTRUSTED CONTENT" Foreground="#FF7777" FontSize="11"/></StackPanel></StackPanel>
                 </Border>
                 <Border Background="#B5000000" CornerRadius="7" Padding="12">
-                    <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="🥫" FontSize="34" Margin="0,0,14,0"/>
-                        <StackPanel><TextBlock Text="food_backup.tmp" Foreground="White" FontSize="16"/>
-                            <TextBlock Text="DO NOT OPEN" Foreground="#FF7777" FontSize="11"/></StackPanel>
-                    </StackPanel>
+                    <StackPanel Orientation="Horizontal"><TextBlock Text="🥫" FontSize="34" Margin="0,0,14,0"/><StackPanel><TextBlock Text="food_backup.tmp" Foreground="White" FontSize="16"/><TextBlock Text="DO NOT OPEN" Foreground="#FF7777" FontSize="11"/></StackPanel></StackPanel>
                 </Border>
             </StackPanel>
-
-            <Border x:Name="Cookie" Visibility="Collapsed" Width="118" Height="118"
-                    Background="#D92A1A12" BorderBrush="#F2D49B" BorderThickness="3"
-                    CornerRadius="59" Canvas.Left="80" Canvas.Top="245">
-                <Grid>
-                    <TextBlock Text="🍪" FontSize="62" HorizontalAlignment="Center"
-                               VerticalAlignment="Center"/>
-                    <TextBlock x:Name="CookieShield" Text="🛡️" FontSize="30"
-                               HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,2,3"/>
-                </Grid>
+            <Border x:Name="Cookie" Visibility="Collapsed" Width="118" Height="118" Background="#D92A1A12" BorderBrush="#F2D49B" BorderThickness="3" CornerRadius="59" Canvas.Left="80" Canvas.Top="245">
+                <Grid><TextBlock Text="🍪" FontSize="62" HorizontalAlignment="Center" VerticalAlignment="Center"/><TextBlock x:Name="CookieShield" Text="🛡️" FontSize="30" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,2,3"/></Grid>
             </Border>
-
-            <Border x:Name="VirusCore" Visibility="Collapsed" Width="180" Height="120"
-                    Background="#E61B0508" BorderBrush="#FF3131" BorderThickness="2"
-                    CornerRadius="8" Canvas.Left="760" Canvas.Top="245">
-                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                    <TextBlock Text="☣" Foreground="#FF4444" FontSize="42"
-                               HorizontalAlignment="Center"/>
-                    <TextBlock Text="virus core" Foreground="White" FontSize="18"
-                               FontWeight="SemiBold"/>
-                    <TextBlock Text="UNKNOWN PROCESS" Foreground="#FF9999" FontSize="10"/>
-                </StackPanel>
+            <Border x:Name="VirusCore" Visibility="Collapsed" Width="180" Height="120" Background="#E61B0508" BorderBrush="#FF3131" BorderThickness="2" CornerRadius="8" Canvas.Left="760" Canvas.Top="245">
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center"><TextBlock Text="☣" Foreground="#FF4444" FontSize="42" HorizontalAlignment="Center"/><TextBlock Text="virus core" Foreground="White" FontSize="18" FontWeight="SemiBold"/><TextBlock Text="UNKNOWN PROCESS" Foreground="#FF9999" FontSize="10"/></StackPanel>
             </Border>
-
-            <TextBlock x:Name="StatusText" Text="" Foreground="White"
-                       FontSize="18" Canvas.Left="18" Canvas.Top="600"/>
+            <TextBlock x:Name="StatusText" Text="" Foreground="White" FontSize="18" Canvas.Left="18" Canvas.Top="600"/>
         </Canvas>
-
         <Grid x:Name="Taskbar" Grid.Row="1" Background="#D91B1B1B">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="150"/>
-                <ColumnDefinition Width="360"/>
-                <ColumnDefinition Width="*"/>
-            </Grid.ColumnDefinitions>
-            <Button x:Name="StartButton" Content="⊞  Start" Background="Transparent"
-                    Foreground="White" BorderThickness="0" FontSize="17"/>
-            <Border Grid.Column="1" Background="#33FFFFFF" Margin="0,7,0,7" CornerRadius="2">
-                <TextBlock x:Name="SearchLabel" Text="Type here to search"
-                           Foreground="#EEEEEE" VerticalAlignment="Center" Margin="12,0"/>
-            </Border>
-            <TextBlock Grid.Column="2" Text="Windows 10.5  |  Horror Preview"
-                       Foreground="White" VerticalAlignment="Center"
-                       HorizontalAlignment="Right" Margin="0,0,22,0"/>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="150"/><ColumnDefinition Width="360"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+            <Button x:Name="StartButton" Content="⊞  Start" Background="Transparent" Foreground="White" BorderThickness="0" FontSize="17"/>
+            <Border Grid.Column="1" Background="#33FFFFFF" Margin="0,7,0,7" CornerRadius="2"><TextBlock x:Name="SearchLabel" Text="Type here to search" Foreground="#EEEEEE" VerticalAlignment="Center" Margin="12,0"/></Border>
+            <TextBlock Grid.Column="2" Text="Windows 10.5  |  Horror Preview" Foreground="White" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,22,0"/>
         </Grid>
-
-        <Grid x:Name="FlashOverlay" Grid.RowSpan="2" Background="Black"
-              Visibility="Collapsed" Opacity="1"/>
+        <Grid x:Name="FlashOverlay" Grid.RowSpan="2" Background="Black" Visibility="Collapsed" Opacity="1"/>
     </Grid>
 </Window>
