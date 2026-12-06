@@ -107,9 +107,16 @@ public partial class MainWindow : Window
             ? Visibility.Collapsed : Visibility.Visible;
     }
 
+    private string _currentFolder = "";
+
     private void OpenThisPc_Click(object sender, RoutedEventArgs e)
     {
-        ShowFakeWindow("This PC", "📁  Desktop\\n📁  Documents\\n📁  Downloads\\n💽  Local Disk (C:)\\n💽  Local Disk (D:)");
+        ShowFolderWindow("This PC", "", new[]
+        {
+            ("📁", "Desktop", true), ("📁", "Documents", true),
+            ("📁", "Downloads", true), ("💽", "Local Disk (C:)", true),
+            ("💽", "Local Disk (D:)", true)
+        });
     }
 
     private void OpenRecycleBin_Click(object sender, RoutedEventArgs e)
@@ -119,7 +126,95 @@ public partial class MainWindow : Window
 
     private void OpenDocuments_Click(object sender, RoutedEventArgs e)
     {
-        ShowFakeWindow("Documents", "📄  README.txt\\n📄  welcome.txt\\n📁  My files");
+        ShowFolderWindow("Documents", "Documents", new[]
+        {
+            ("📄", "README.txt", false), ("📄", "welcome.txt", false),
+            ("📁", "My files", true)
+        });
+    }
+
+    private void FakeBackButton_Click(object sender, RoutedEventArgs e)
+    {
+        if (_currentFolder == "Desktop" || _currentFolder == "Documents" ||
+            _currentFolder == "Downloads" || _currentFolder == "Local Disk (C:)" ||
+            _currentFolder == "Local Disk (D:)" || _currentFolder == "Recycle Bin")
+        {
+            OpenThisPc_Click(sender, e);
+            return;
+        }
+
+        if (_currentFolder == "My files")
+        {
+            OpenDocuments_Click(sender, e);
+            return;
+        }
+
+        OpenThisPc_Click(sender, e);
+    }
+
+    private void OpenFolderItem_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is not Button button || button.Tag is not string itemName) return;
+
+        if (itemName == "README.txt")
+        {
+            ShowFakeWindow("README.txt", "Welcome to Windows 10.5.\\n\\nThis is a fictional file inside the horror simulation.");
+            return;
+        }
+        if (itemName == "welcome.txt")
+        {
+            ShowFakeWindow("welcome.txt", "There is nothing unusual here.\\n\\n...or is there?");
+            return;
+        }
+
+        var entries = itemName switch
+        {
+            "Desktop" => new[] { ("📁", "Shortcuts", true), ("📄", "desktop.ini", false) },
+            "Documents" => new[] { ("📄", "README.txt", false), ("📄", "welcome.txt", false), ("📁", "My files", true) },
+            "Downloads" => new[] { ("📦", "setup.exe", false), ("📄", "download_log.txt", false) },
+            "My files" => new[] { ("📄", "notes.txt", false), ("📁", "Archive", true) },
+            "Shortcuts" => new[] { ("📄", "This PC.lnk", false), ("📄", "Recycle Bin.lnk", false) },
+            "Archive" => new[] { ("📄", "old_backup.txt", false) },
+            "Local Disk (C:)" => new[] { ("📁", "Program Files", true), ("📁", "Users", true), ("📁", "Windows", true) },
+            "Local Disk (D:)" => new[] { ("📁", "Games", true), ("📁", "Backups", true) },
+            "Program Files" => new[] { ("📁", "Windows 10.5", true) },
+            "Users" => new[] { ("📁", "Public", true), ("📁", "Guest", true) },
+            "Windows" => new[] { ("📁", "System32", true), ("📄", "win.ini", false) },
+            "Games" => new[] { ("📁", "Horror", true) },
+            _ => new[] { ("📄", "This folder is empty.", false) }
+        };
+
+        ShowFolderWindow(itemName, _currentFolder + "/" + itemName, entries);
+    }
+
+    private void ShowFolderWindow(string title, string path, (string Icon, string Name, bool IsFolder)[] entries)
+    {
+        FakeExplorerTitle.Text = title;
+        FakeExplorerPath.Text = path == "" ? "This PC" : "This PC / " + path;
+        _currentFolder = path;
+        FakeExplorerContents.Children.Clear();
+        FakeBackButton.Visibility = path == "" ? Visibility.Collapsed : Visibility.Visible;
+
+        foreach (var entry in entries)
+        {
+            var button = new Button
+            {
+                Content = entry.Icon + "  " + entry.Name,
+                Tag = entry.Name,
+                HorizontalContentAlignment = HorizontalAlignment.Left,
+                Padding = new Thickness(9, 7, 9, 7),
+                Margin = new Thickness(0, 2, 0, 2),
+                Background = Brushes.Transparent,
+                BorderThickness = new Thickness(0),
+                Foreground = new SolidColorBrush(Color.FromRgb(35, 35, 35)),
+                FontSize = 15
+            };
+            button.Click += OpenFolderItem_Click;
+            FakeExplorerContents.Children.Add(button);
+        }
+
+        FakeExplorerWindow.Visibility = Visibility.Visible;
+        StartMenu.Visibility = Visibility.Collapsed;
     }
 
     private void OpenTaskManager_Click(object sender, RoutedEventArgs e)
@@ -135,7 +230,17 @@ public partial class MainWindow : Window
     private void ShowFakeWindow(string title, string body)
     {
         FakeExplorerTitle.Text = title;
-        FakeExplorerBody.Text = body.Replace("\\n", Environment.NewLine);
+        FakeExplorerPath.Text = title;
+        _currentFolder = title;
+        FakeExplorerContents.Children.Clear();
+        FakeBackButton.Visibility = Visibility.Collapsed;
+        FakeExplorerContents.Children.Add(new TextBlock
+        {
+            Text = body.Replace("\\n", Environment.NewLine),
+            Foreground = new SolidColorBrush(Color.FromRgb(35, 35, 35)),
+            FontSize = 16,
+            TextWrapping = TextWrapping.Wrap
+        });
         FakeExplorerWindow.Visibility = Visibility.Visible;
         StartMenu.Visibility = Visibility.Collapsed;
     }
