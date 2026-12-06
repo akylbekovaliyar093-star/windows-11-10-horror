@@ -28,6 +28,8 @@
                     <Button Content="🖥  This PC" Click="OpenThisPc_Click" HorizontalContentAlignment="Left" Margin="0,4" Padding="10"/>
                     <Button Content="🗑  Recycle Bin" Click="OpenRecycleBin_Click" HorizontalContentAlignment="Left" Margin="0,4" Padding="10"/>
                     <Button Content="📁  Documents" Click="OpenDocuments_Click" HorizontalContentAlignment="Left" Margin="0,4" Padding="10"/>
+                    <Button Content="▤  Task Manager" Click="OpenTaskManager_Click" HorizontalContentAlignment="Left" Margin="0,4" Padding="10"/>
+                    <Button Content="⚙  Settings" Click="OpenSettings_Click" HorizontalContentAlignment="Left" Margin="0,4" Padding="10"/>
                     <TextBlock Text="Windows 10.5  •  Horror Preview" Foreground="#BBBBBB" Margin="0,24,0,0"/>
                 </StackPanel>
             </Border>
@@ -68,6 +70,13 @@
             </Border>
             <Border x:Name="VirusCore" Visibility="Collapsed" Width="180" Height="120" Background="#E61B0508" BorderBrush="#FF3131" BorderThickness="2" CornerRadius="8" Canvas.Left="760" Canvas.Top="245">
                 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center"><TextBlock Text="☣" Foreground="#FF4444" FontSize="42" HorizontalAlignment="Center"/><TextBlock Text="virus core" Foreground="White" FontSize="18" FontWeight="SemiBold"/><TextBlock Text="UNKNOWN PROCESS" Foreground="#FF9999" FontSize="10"/></StackPanel>
+            </Border>
+            <Border x:Name="FakeNotification" Visibility="Collapsed" Width="360" Background="#F0222222" BorderBrush="#FF555555" BorderThickness="1" CornerRadius="7" Padding="16" Canvas.Right="24" Canvas.Top="24">
+                <StackPanel>
+                    <TextBlock Text="Windows 10.5  •  System notification" Foreground="#BBBBBB" FontSize="11"/>
+                    <TextBlock x:Name="FakeNotificationTitle" Text="Security warning" Foreground="White" FontSize="17" FontWeight="SemiBold" Margin="0,8,0,4"/>
+                    <TextBlock x:Name="FakeNotificationBody" Text="An unknown process is changing desktop settings." Foreground="#EEEEEE" FontSize="13" TextWrapping="Wrap"/>
+                </StackPanel>
             </Border>
             <TextBlock x:Name="StatusText" Text="" Foreground="White" FontSize="18" Canvas.Left="18" Canvas.Top="600"/>
         </Canvas>
