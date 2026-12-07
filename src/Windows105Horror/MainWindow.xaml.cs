@@ -25,10 +25,9 @@ public partial class MainWindow : Window
         StatusText.Text = "SYSTEM READY";
 
         await Task.Delay(TimeSpan.FromMinutes(1));
-        ReadmeCard.Visibility = Visibility.Visible;
+        ReadmeShortcut.Visibility = Visibility.Visible;
 
         await Task.Delay(TimeSpan.FromSeconds(10));
-        ReadmeCard.Visibility = Visibility.Collapsed;
         await FlashAsync(450);
 
         await Task.Delay(TimeSpan.FromSeconds(Random.Shared.Next(10, 71)));
@@ -131,6 +130,11 @@ public partial class MainWindow : Window
             ("📄", "README.txt", false), ("📄", "welcome.txt", false),
             ("📁", "My files", true)
         });
+    }
+
+    private void OpenReadme_Click(object sender, RoutedEventArgs e)
+    {
+        ShowFakeWindow("README.txt", "In 10 seconds, you are finished.\\n\\nThis is a fictional README file inside the Windows 10.5 horror simulation.");
     }
 
     private void FakeBackButton_Click(object sender, RoutedEventArgs e)
