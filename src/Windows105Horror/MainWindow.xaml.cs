@@ -23,15 +23,13 @@ public partial class MainWindow : Window
         if (_started) return;
         _started = true;
         StatusText.Text = "SYSTEM READY";
+        _ = TurnWallpaperAfterDelayAsync();
 
         await Task.Delay(TimeSpan.FromMinutes(1));
         ReadmeShortcut.Visibility = Visibility.Visible;
 
         await Task.Delay(TimeSpan.FromSeconds(10));
         await FlashAsync(450);
-
-        await Task.Delay(TimeSpan.FromSeconds(Random.Shared.Next(10, 71)));
-        TurnTheDesktopCorrupt();
 
         await Task.Delay(TimeSpan.FromSeconds(6));
         FakeNotificationTitle.Text = "Security warning";
@@ -73,6 +71,13 @@ public partial class MainWindow : Window
 
         await Task.Delay(TimeSpan.FromSeconds(2));
         Close();
+    }
+
+    private async Task TurnWallpaperAfterDelayAsync()
+    {
+        var delaySeconds = Random.Shared.Next(10, 71);
+        await Task.Delay(TimeSpan.FromSeconds(delaySeconds));
+        TurnTheDesktopCorrupt();
     }
 
     private async Task FlashAsync(int milliseconds)
