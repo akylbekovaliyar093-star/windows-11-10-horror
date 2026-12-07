@@ -11,6 +11,7 @@ namespace Windows105Horror;
 public partial class MainWindow : Window
 {
     private bool _started;
+    private bool _wallpaperChangeScheduled;
 
     public MainWindow()
     {
@@ -23,7 +24,6 @@ public partial class MainWindow : Window
         if (_started) return;
         _started = true;
         StatusText.Text = "SYSTEM READY";
-        _ = TurnWallpaperAfterDelayAsync();
 
         await Task.Delay(TimeSpan.FromMinutes(1));
         ReadmeShortcut.Visibility = Visibility.Visible;
@@ -73,11 +73,19 @@ public partial class MainWindow : Window
         Close();
     }
 
+    private void ScheduleWallpaperCorruption()
+    {
+        if (_wallpaperChangeScheduled) return;
+        _wallpaperChangeScheduled = true;
+        _ = TurnWallpaperAfterDelayAsync();
+    }
+
     private async Task TurnWallpaperAfterDelayAsync()
     {
         var delaySeconds = Random.Shared.Next(10, 71);
         await Task.Delay(TimeSpan.FromSeconds(delaySeconds));
-        TurnTheDesktopCorrupt();
+        if (IsLoaded)
+            TurnTheDesktopCorrupt();
     }
 
     private async Task FlashAsync(int milliseconds)
@@ -140,6 +148,7 @@ public partial class MainWindow : Window
     private void OpenReadme_Click(object sender, RoutedEventArgs e)
     {
         ShowFakeWindow("README.txt", "In 10 seconds, you are finished.\\n\\nThis is a fictional README file inside the Windows 10.5 horror simulation.");
+        ScheduleWallpaperCorruption();
     }
 
     private void FakeBackButton_Click(object sender, RoutedEventArgs e)
@@ -168,6 +177,7 @@ public partial class MainWindow : Window
         if (itemName == "README.txt")
         {
             ShowFakeWindow("README.txt", "Welcome to Windows 10.5.\\n\\nThis is a fictional file inside the horror simulation.");
+            ScheduleWallpaperCorruption();
             return;
         }
         if (itemName == "welcome.txt")
